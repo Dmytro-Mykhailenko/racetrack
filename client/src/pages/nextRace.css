@@ -1,0 +1,141 @@
+.next-race-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: calc(100vh - 70px);
+    overflow: auto;
+    padding: 1rem;
+    box-sizing: border-box;
+    position: relative;
+    background-color: #f5f5f5;
+}
+
+.no-race-message {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: #555;
+    text-align: center;
+}
+
+.paddock-message {
+    background-color: darkred;
+    color: white;
+    padding: clamp(0.5rem, 2vh, 1rem);
+    margin-bottom: 1rem;
+    border-radius: 0.25rem;
+    text-align: center;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    font-weight: bold;
+    width: 100%;
+}
+
+.race-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+}
+
+.race-details h2 {
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.race-table {
+    width: 100%;
+    max-width: 800px;
+    border-collapse: collapse;
+    margin: 0 auto;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.race-table th,
+.race-table td {
+    padding: clamp(0.5rem, 1.5vh, 1rem);
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.race-table th {
+    background-color: #f0f0f0;
+    font-weight: bold;
+}
+
+.race-table tr:last-child td {
+    border-bottom: none;
+}
+
+.fullscreen-btn {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    padding: 0.5rem 1rem;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: none;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.fullscreen-btn:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+@media (max-width: 768px) {
+    .next-race-container {
+        padding: 0.5rem;
+    }
+
+    .race-table th,
+    .race-table td {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (min-width: 1200px) {
+    .race-table {
+        max-width: 1000px;
+    }
+}
+
+:fullscreen .next-race-container,
+.next-race-container:fullscreen {
+    height: 100vh;
+    padding: 2rem;
+}
+
+:fullscreen .race-table,
+.race-table:fullscreen {
+    border: 1px;
+}
+
+
+:fullscreen .race-table td,
+.race-table:fullscreen td {
+    border-bottom: 1px;
+}
+
+@media (orientation: portrait) {
+    .race-details {
+        justify-content: flex-start;
+    }
+}
+
+@media (orientation: landscape) {
+    .race-details {
+        justify-content: center;
+    }
+}

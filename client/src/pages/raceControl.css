@@ -1,0 +1,236 @@
+/* raceControl.css */
+
+.race-control-container {
+  background-color: #f4f4f8;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  max-width: 800px;
+  margin: 0 auto;
+  color: #333;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.race-control-container h2 {
+  color: #1a1a2e;
+  margin-top: 0;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 1.8rem;
+  border-bottom: 2px solid #e63946;
+  padding-bottom: 10px;
+}
+
+.race-control-session-info {
+  background-color: white;
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.race-control-session-info h3 {
+  margin-top: 0;
+  color: #2c3e50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.session-id {
+  font-size: 0.8rem;
+  font-weight: normal;
+  color: #666;
+}
+
+.race-control-session-info ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 16px;
+}
+
+.race-control-session-info li {
+  padding: 6px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.race-control-session-info p {
+  margin: 8px 0;
+  font-weight: 500;
+}
+
+.race-control-flag-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.race-control-flag-buttons button {
+  padding: 12px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.race-control-flag-buttons button:first-child {
+  background-color: #4caf50;
+  color: white;
+}
+
+.race-control-flag-buttons button:nth-child(2) {
+  background-color: #ff9800;
+  color: white;
+}
+
+.race-control-flag-buttons button:nth-child(3) {
+  background-color: #f44336;
+  color: white;
+}
+
+.race-control-flag-buttons button:nth-child(4) {
+  background-color: #3f51b5;
+  color: white;
+}
+
+.race-control-flag-buttons button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.race-control-flag-buttons button:disabled {
+  background-color: #cccccc;
+  color: #666666;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.race-control-end-session {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background-color: #d32f2f;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.race-control-end-session:hover {
+  background-color: #b71c1c;
+}
+
+.race-control-error {
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 16px;
+  border-radius: 4px;
+  text-align: center;
+  font-weight: bold;
+  margin: 20px auto;
+  max-width: 800px;
+  border-left: 4px solid #ef5350;
+}
+
+.race-control-waiting {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  padding: 16px;
+  border-radius: 4px;
+  text-align: center;
+  font-weight: bold;
+  margin: 20px auto;
+  max-width: 800px;
+  border-left: 4px solid #66bb6a;
+}
+
+/* Responsive adjustments for portrait mode */
+@media (max-width: 768px) {
+  .race-control-container {
+    padding: 16px;
+    margin: 0;
+    border-radius: 0;
+    max-width: 100%;
+  }
+  
+  .race-control-container h2 {
+    font-size: 1.5rem;
+  }
+  
+  .race-control-session-info h3 {
+    font-size: 1.2rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .session-id {
+    margin-top: 4px;
+  }
+}
+
+/* Small mobile devices in portrait mode */
+@media (max-width: 480px) {
+  .race-control-flag-buttons {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  
+  .race-control-flag-buttons button {
+    padding: 16px 12px;
+    font-size: 1rem;
+  }
+  
+  .race-control-end-session {
+    padding: 16px;
+  }
+  
+  .race-control-session-info {
+    padding: 12px;
+  }
+  
+  .race-control-session-info li {
+    font-size: 0.9rem;
+  }
+}
+
+/* Make touch targets larger for mobile */
+@media (max-width: 768px) {
+  .race-control-flag-buttons button, 
+  .race-control-end-session {
+    min-height: 48px;
+    touch-action: manipulation;
+  }
+  
+  /* Improve tap targets by adding more space */
+  .race-control-session-info li {
+    padding: 10px 0;
+  }
+}
+
+/* For portrait orientation specifically */
+@media (orientation: portrait) {
+  .race-control-container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .race-control-flag-buttons {
+    order: -1; /* Moves the buttons to the top */
+    margin-bottom: 12px;
+  }
+
+  .race-control-session-info {
+    order: 0;
+  }
+}

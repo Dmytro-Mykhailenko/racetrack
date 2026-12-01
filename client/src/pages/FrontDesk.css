@@ -1,0 +1,249 @@
+/* Main container - sets the base layout for the component */
+.front-desk-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(10px, 2vw, 20px);
+    box-sizing: border-box;
+    min-height: calc(100vh - 50px);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Page title styling */
+h1 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: 1rem;
+}
+
+h2 {
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    margin: 1rem 0;
+}
+
+/* Error message styling */
+.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+/* Button styling with consistent appearance */
+button {
+    padding: clamp(6px, 1.5vw, 10px) clamp(10px, 2vw, 15px);
+    font-size: clamp(0.8rem, 1.5vw, 1rem);
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    background-color: #f0f0f0;
+    transition: all 0.2s ease;
+    margin: 0.25rem;
+}
+
+button:hover {
+    background-color: #ddd;
+}
+
+/* Action buttons with different colors */
+button.primary {
+    background-color: #007bff;
+    color: white;
+}
+
+button.primary:hover {
+    background-color: #0069d9;
+}
+
+button.danger {
+    background-color: #dc3545;
+    color: white;
+}
+
+button.danger:hover {
+    background-color: #c82333;
+}
+
+/* Horizontal rule for visual separation */
+hr {
+    margin: 1rem 0;
+    border: 0;
+    border-top: 1px solid #eee;
+    width: 100%;
+}
+
+/* Session editing section */
+.session-editor {
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    padding: clamp(10px, 3vw, 20px);
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Driver list styling */
+.drivers-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 1rem 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 10px;
+}
+
+/* Individual driver item */
+.driver-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Input fields styling */
+input[type="text"],
+input[type="number"] {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: clamp(0.8rem, 1.5vw, 1rem);
+    flex: 1;
+    min-width: 100px;
+}
+
+/* Add driver input container */
+.add-driver-container {
+    display: flex;
+    gap: 10px;
+    margin: 1rem 0;
+    flex-wrap: wrap;
+}
+
+.add-driver-container input {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* Sessions list - Responsive grid for different screen sizes */
+.sessions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+/* Individual session card */
+.session-card {
+    border: 1px solid #eee;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.session-header {
+    background-color: #f0f0f0;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.session-title {
+    font-weight: bold;
+    font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+}
+
+.session-actions {
+    display: flex;
+    gap: 5px;
+}
+
+/* Session table styling */
+.session-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.session-table th,
+.session-table td {
+    padding: clamp(4px, 1vw, 8px);
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.session-table th {
+    background-color: #f9f9f9;
+    font-weight: bold;
+}
+
+.session-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    /* Switch to single column for mobile */
+    .drivers-list {
+        grid-template-columns: 1fr;
+    }
+
+    /* Improve table readability on small screens */
+    .session-table th,
+    .session-table td {
+        font-size: 0.9rem;
+    }
+
+    /* Better spacing for buttons on mobile */
+    .session-actions {
+        margin-top: 5px;
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+/* Landscape orientation optimizations */
+@media (orientation: landscape) and (max-height: 500px) {
+    /* Optimize vertical space in landscape on small devices */
+    .front-desk-container {
+        padding: 10px;
+    }
+
+    h1, h2 {
+        margin: 0.5rem 0;
+    }
+
+    .session-editor {
+        padding: 10px;
+    }
+
+    /* Allow horizontal scrolling for tables in landscape on small screens */
+    .session-table-container {
+        overflow-x: auto;
+    }
+}
+
+/* Portrait orientation optimizations */
+@media (orientation: portrait) {
+    /* Better use of vertical space */
+    .sessions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Large screens */
+@media (min-width: 1400px) {
+    /* Better utilize wide screens */
+    .sessions-grid {
+        grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    }
+
+    .drivers-list {
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    }
+}

@@ -1,0 +1,108 @@
+
+.leaderboard {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    min-height: 100vh;
+    text-align: center;
+    margin: 0;
+    transition: transform 0.3s ease-in-out;
+}
+
+
+.fullscreen .leaderboard {
+    transform: scale(1.5); 
+}
+
+
+table {
+    width: 100%; 
+    max-width: 600px; 
+    margin: 20px auto;
+    border-collapse: collapse;
+}
+
+
+th, td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+
+th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+
+tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+
+.error {
+    color: red;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+
+.loading {
+    font-size: 18px;
+    color: #888;
+    margin-top: 20px;
+    font-style: italic;
+}
+
+
+.no-players {
+    font-size: 18px;
+    color: #888;
+    margin-top: 20px;
+    font-style: italic;
+}
+
+
+.fullscreen-toggle {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    background-color: white;
+    color: black;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.fullscreen-toggle:hover {
+    background-color: #45a049;
+}
+
+
+.leaderboard.fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+    background-color: white;
+}
+
+
+.flag {
+    font-size: 2rem; 
+}
+.error.centered {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-size: 24px;
+    font-weight: bold;
+}
